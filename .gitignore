@@ -1,0 +1,29 @@
+﻿# Local secrets and generated state
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local databases, indexes and imported study material
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/qdrant/
+data/knowledge/*
+!data/knowledge/.gitkeep
+
+# Build artifacts
+build/
+dist/
+*.egg-info/

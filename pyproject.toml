@@ -1,0 +1,43 @@
+[project]
+name = "personal-ai-language-tutor-agent"
+version = "0.7.0"
+description = "A private Feishu language tutor powered by local Ollama models and RAG."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+  "fastapi>=0.115.0",
+  "httpx>=0.28.0",
+  "lark-oapi>=1.4.0",
+  "openpyxl>=3.1.0",
+  "pydantic-settings>=2.7.0",
+  "pypdf>=5.0.0",
+  "python-docx>=1.1.0",
+  "qdrant-client>=1.13.0",
+  "sqlalchemy>=2.0.0",
+  "uvicorn[standard]>=0.34.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.25.0",
+  "ruff>=0.9.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tutor_agent"]
+
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
